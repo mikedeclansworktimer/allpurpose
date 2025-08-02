@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construction Company Time Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Load Supabase client from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.33.1/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <div id="app">
+    <h1>Construction Company Time Tracker</h1>
+    <!-- Authentication section -->
+    <section id="auth-section">
+      <h2>Login</h2>
+      <form id="login-form">
+        <label>Email: <input type="email" id="login-email" required /></label><br>
+        <label>Password: <input type="password" id="login-password" required /></label><br>
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+    </section>
+
+    <!-- Sign up section -->
+    <section id="signup-section" style="display:none;">
+      <h2>Sign Up</h2>
+      <form id="signup-form">
+        <label>Email: <input type="email" id="signup-email" required /></label><br>
+        <label>Password: <input type="password" id="signup-password" required /></label><br>
+        <label>Organization Name:
+          <input type="text" id="org-name" placeholder="Your organization" />
+        </label><br>
+        <label>Are you admin?
+          <input type="checkbox" id="is-admin" />
+        </label><br>
+        <button type="submit">Sign Up</button>
+      </form>
+      <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+    </section>
+
+    <!-- Dashboard section (hidden until logged in) -->
+    <section id="dashboard-section" style="display:none;">
+      <div id="user-info"></div>
+      <button id="logout-button">Logout</button>
+      <h2>Jobs</h2>
+      <ul id="jobs-list">
+        <!-- Jobs will be listed here -->
+      </ul>
+      <div id="time-tracking">
+        <!-- Time tracking controls will appear here when a job is selected -->
+      </div>
+      <!-- Admin controls -->
+      <div id="admin-controls" style="display:none;">
+        <h3>Admin Controls</h3>
+        <h4>Create Job</h4>
+        <form id="create-job-form">
+          <label>Title: <input type="text" id="job-title" required /></label><br>
+          <label>Description: <input type="text" id="job-desc" /></label><br>
+          <label>Start Date: <input type="date" id="job-start" required /></label><br>
+          <label>End Date: <input type="date" id="job-end" required /></label><br>
+          <button type="submit">Create Job</button>
+        </form>
+        <h4>Add Employee</h4>
+        <form id="add-employee-form">
+          <label>Email of new employee: <input type="email" id="employee-email" required /></label><br>
+          <button type="submit">Send Invite</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
